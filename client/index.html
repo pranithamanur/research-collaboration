@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Research Collaboration</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- AOS Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white shadow p-6">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">ResearchCollab</h1>
+      <nav class="space-x-4">
+        <a href="login.html" class="hover:underline">Login</a>
+        <a href="register.html" class="hover:underline">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: One Static Image -->
+  <section class="relative bg-gray-100">
+  <div class="h-screen relative">
+    <img src="images/hero1.jpg" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-90 z-0">
+    <div class="absolute inset-0 bg-black bg-opacity-50 z-10 flex flex-col items-center justify-center text-center text-white px-4">
+      <h2 class="text-4xl font-bold mb-4">Connecting Students and Professors</h2>
+      <p class="text-lg mb-6">Collaborate, Innovate, and Explore Research Across Institutions</p>
+      <div class="space-x-4">
+        <a href="register.html" class="px-6 py-3 bg-blue-700 text-white rounded-lg shadow hover:bg-blue-800">Get Started</a>
+        <a href="#features" class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white hover:text-blue-800">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- About Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 px-4" data-aos="fade-up">
+      <div class="md:w-1/2">
+        <h3 class="text-2xl font-semibold mb-4">About the Platform</h3>
+        <p class="mb-4">ResearchCollab is a collaborative platform designed to bridge students and professors across multiple universities. It simplifies research project creation, approval, and communication through clean, role-based dashboards.</p>
+        <p>Whether you're a student with an idea or a professor guiding innovation, ResearchCollab provides the tools to make it happen.</p>
+      </div>
+      <img src="images/about-section.png" alt="Collaboration" class="w-full max-w-sm mx-auto rounded-lg shadow-lg" />
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20 bg-blue-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-2xl font-semibold text-center mb-10" data-aos="fade-up">Platform Features</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="bg-white p-6 rounded shadow hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="100">
+          <img src="images/multiuni.png" alt="Multi-University" class="w-12 h-12 mx-auto mb-4 transform transition-transform duration-300 hover:scale-110" />
+          <h4 class="text-xl font-semibold mb-2">Multi-University Support</h4>
+          <p>Bring students and faculty together from different universities into one portal.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="200">
+          <img src="images/dashboard.png" alt="Dashboard" class="w-12 h-12 mx-auto mb-4 transform transition-transform duration-300 hover:scale-110" />
+          <h4 class="text-xl font-semibold mb-2">Role-Based Dashboards</h4>
+          <p>Custom dashboards for Students, Professors, and Admins tailored to their role.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="300">
+          <img src="images/collab.png" alt="Project Collaboration" class="w-12 h-12 mx-auto mb-4 transform transition-transform duration-300 hover:scale-110" />
+          <h4 class="text-xl font-semibold mb-2">Project Collaboration</h4>
+          <p>Faculty-approved projects, messaging, and file sharing—all in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-6 mt-20">
+    <div class="max-w-6xl mx-auto text-center text-sm">
+      &copy; 2025 ResearchCollab — All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- AOS Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+</body>
+</html>

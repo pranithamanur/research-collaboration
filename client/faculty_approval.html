@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Approve Students | ResearchCollab</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white p-6">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">Approve Student Requests</h1>
+      <nav class="space-x-4">
+        <a href="dashboard_professor.html" class="hover:underline">Dashboard</a>
+        <a href="create_project.html" class="hover:underline">Create Project</a>
+        <button onclick="logout()" class="bg-white text-blue-900 px-3 py-1 rounded hover:bg-gray-100">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Approval List -->
+  <section class="max-w-5xl mx-auto mt-12 px-4">
+    <h2 class="text-2xl font-bold text-blue-800 mb-6 text-center">Pending Student Applications</h2>
+    <div id="approvalList" class="space-y-4">
+      <!-- Applications will be dynamically inserted here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-6 mt-20 text-center text-sm">
+    &copy; 2025 ResearchCollab — Faculty Approvals
+  </footer>
+
+  <script>
+    async function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    async function fetchApplications() {
+      const token = localStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:5000/api/projects/applications', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        const data = await response.json();
+        const list = document.getElementById('approvalList');
+        list.innerHTML = '';
+
+        if (data.length === 0) {
+          list.innerHTML = '<p class="text-center text-gray-600">No pending applications.</p>';
+          return;
+        }
+
+        data.forEach(app => {
+          const card = document.createElement('div');
+          card.className = 'bg-white p-6 shadow rounded-lg flex justify-between items-center';
+
+          card.innerHTML = `
+            <div>
+              <h3 class="text-lg font-semibold text-blue-700">${app.studentName}</h3>
+              <p class="text-sm text-gray-600">Project: ${app.projectTitle}</p>
+              <p class="text-sm text-gray-500">Email: ${app.studentEmail}</p>
+            </div>
+            <div class="space-x-2">
+              <button onclick="handleDecision('${app._id}', true)" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Approve</button>
+              <button onclick="handleDecision('${app._id}', false)" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Reject</button>
+            </div>
+          `;
+
+          list.appendChild(card);
+        });
+
+      } catch (err) {
+        alert('Error loading applications.');
+        console.error(err);
+      }
+    }
+
+    async function handleDecision(appId, approve) {
+      const token = localStorage.getItem('token');
+      try {
+        const response = await fetch(`http://localhost:5000/api/projects/applications/${appId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ approve })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          alert(`Application ${approve ? 'approved' : 'rejected'} successfully.`);
+          fetchApplications();
+        } else {
+          alert(data.message || 'Action failed.');
+        }
+      } catch (err) {
+        alert('Server error.');
+        console.error(err);
+      }
+    }
+
+    fetchApplications();
+  </script>
+
+</body>
+</html>

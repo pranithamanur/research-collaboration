@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-blue-700 p-4 text-white flex justify-between items-center">
+    <h1 class="text-xl font-semibold">My Profile</h1>
+    <button onclick="logout()" class="bg-red-600 px-3 py-1 rounded">Logout</button>
+  </nav>
+
+  <div class="max-w-xl mx-auto mt-10 bg-white p-6 rounded shadow">
+    <form id="profileForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Your Name" class="w-full px-4 py-2 border rounded" />
+      <input type="email" id="email" placeholder="Your Email" class="w-full px-4 py-2 border rounded" />
+      <textarea id="bio" placeholder="Your Bio" class="w-full px-4 py-2 border rounded"></textarea>
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Update Profile</button>
+    </form>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    async function loadProfile() {
+      const res = await fetch('http://localhost:5000/api/users/me', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      document.getElementById('name').value = data.name || '';
+      document.getElementById('email').value = data.email || '';
+      document.getElementById('bio').value = data.bio || '';
+    }
+
+    async function updateProfile(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const bio = document.getElementById('bio').value;
+
+      await fetch('http://localhost:5000/api/users/me', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ name, email, bio })
+      });
+      alert('Profile updated successfully!');
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', updateProfile);
+    document.addEventListener('DOMContentLoaded', loadProfile);
+  </script>
+</body>
+</html>

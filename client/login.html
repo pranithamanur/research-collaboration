@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-800 text-white p-4 flex justify-between items-center shadow">
+    <h1 class="text-2xl font-bold">ResearchCollab</h1>
+    <div>
+      <a href="index.html" class="mr-4 hover:underline">Home</a>
+      <a href="register.html" class="hover:underline">Register</a>
+    </div>
+  </nav>
+
+  <!-- Login Box -->
+  <div class="flex justify-center items-center flex-grow">
+    <div class="bg-white shadow-md rounded-xl p-8 w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Login</h2>
+      <form id="loginForm">
+        <div class="mb-4">
+          <label class="block text-gray-600 mb-1">Email</label>
+          <input type="email" id="email" class="w-full px-4 py-2 border rounded-md" required />
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-600 mb-1">Password</label>
+          <input type="password" id="password" class="w-full px-4 py-2 border rounded-md" required />
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Login</button>
+        <p class="text-center text-sm text-gray-500 mt-4">
+          Don’t have an account? <a href="register.html" class="text-blue-600 underline">Register here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert('Login successful');
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('role', data.role);  // ✅ fixed
+
+          // ✅ Role-based redirect
+          if (data.role === 'student') {
+            window.location.href = 'dashboard_student.html';
+          } else if (data.role === 'professor') {
+            window.location.href = 'dashboard_professor.html';
+          } else if (data.role === 'admin') {
+            window.location.href = 'dashboard_admin.html';
+          }
+        } else {
+          alert(data.message || 'Login failed');
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        alert('Error connecting to server.');
+      }
+    });
+  </script>
+</body>
+</html>

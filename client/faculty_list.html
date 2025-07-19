@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faculty List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <nav class="bg-blue-700 p-4 text-white flex justify-between items-center">
+    <h1 class="text-xl font-semibold">Faculty Directory</h1>
+    <button onclick="logout()" class="bg-red-600 px-3 py-1 rounded">Logout</button>
+  </nav>
+
+  <div class="max-w-4xl mx-auto mt-6" id="facultyList">
+    <!-- Faculty cards will be loaded here -->
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    async function loadFaculties() {
+      const res = await fetch('http://localhost:5000/api/users/faculty', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      const container = document.getElementById('facultyList');
+      container.innerHTML = '';
+
+      data.forEach(faculty => {
+        const div = document.createElement('div');
+        div.className = 'bg-white p-4 mb-4 rounded shadow';
+        div.innerHTML = `
+          <h3 class="text-lg font-semibold text-blue-700">${faculty.name}</h3>
+          <p><strong>Email:</strong> ${faculty.email}</p>
+          <p><strong>Domain:</strong> ${faculty.domain || 'N/A'}</p>
+          <a href="project_chat.html?projectId=${faculty.projectId}" class="text-blue-600 underline">Chat</a>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadFaculties);
+  </script>
+</body>
+</html>

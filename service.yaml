@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: research-collab-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: research-collab
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000

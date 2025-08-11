@@ -6,12 +6,16 @@ const commentSchema = new mongoose.Schema({
     ref: 'Project',
     required: true
   },
-  userId: {
+  commenterId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
     required: true
   },
-  message: {
+  commenterName: {
+    type: String,
+    required: true
+  },
+  text: {
     type: String,
     required: true
   },

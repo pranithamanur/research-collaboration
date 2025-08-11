@@ -5,6 +5,7 @@ const {
   getAllProjects,
   approveProject,
   applyToProject,
+  deleteProject,
   getProfessorProjects,
   getStudentProjects,
   getPendingApplications,

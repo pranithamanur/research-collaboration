@@ -1,8 +1,9 @@
 const Project = require('../models/projectModel');
 const User = require('../models/userModel');
+const Message = require('../models/Message');
 
 // 📦 Create a new project
-exports.createProject = async (req, res) => {
+const createProject = async (req, res) => {
   try {
     const { title, description, domain } = req.body;
     const studentId = req.user.id;
@@ -23,7 +24,7 @@ exports.createProject = async (req, res) => {
 };
 
 // 📋 Get all projects
-exports.getAllProjects = async (req, res) => {
+const getAllProjects = async (req, res) => {
   try {
     const projects = await Project.find().populate('student', 'name');
 
@@ -45,7 +46,7 @@ exports.getAllProjects = async (req, res) => {
 };
 
 // ✅ Approve project
-exports.approveProject = async (req, res) => {
+const approveProject = async (req, res) => {
   try {
     const projectId = req.body.projectId || req.params.id;
     const project = await Project.findById(projectId);
@@ -63,7 +64,7 @@ exports.approveProject = async (req, res) => {
 };
 
 // 🧾 Handle pending applications
-exports.getPendingApplications = async (req, res) => {
+const getPendingApplications = async (req, res) => {
   try {
     const pending = await Project.find({ approved: false }).populate('student', 'name email');
 
@@ -82,7 +83,7 @@ exports.getPendingApplications = async (req, res) => {
 };
 
 // 🎯 Approve/Reject application
-exports.handleApplicationDecision = async (req, res) => {
+const handleApplicationDecision = async (req, res) => {
   const { id } = req.params;
   const { approve } = req.body;
 
@@ -106,7 +107,7 @@ exports.handleApplicationDecision = async (req, res) => {
 };
 
 // ✉️ Send chat message
-exports.sendMessageToProject = async (req, res) => {
+const sendMessageToProject = async (req, res) => {
   const { projectId } = req.params;
   const { content } = req.body;
   const userId = req.user.id;
@@ -142,7 +143,7 @@ exports.sendMessageToProject = async (req, res) => {
 };
 
 // 💬 Get messages for a project
-exports.getProjectMessages = async (req, res) => {
+const getProjectMessages = async (req, res) => {
   const { projectId } = req.params;
   const userId = req.user.id;
 
@@ -165,7 +166,7 @@ exports.getProjectMessages = async (req, res) => {
 };
 
 // 📄 Student’s own projects
-exports.getStudentProjects = async (req, res) => {
+const getStudentProjects = async (req, res) => {
   try {
     const projects = await Project.find({ student: req.user.id });
     res.status(200).json(projects);
@@ -175,9 +176,8 @@ exports.getStudentProjects = async (req, res) => {
   }
 };
 
-
 // 🌐 Other users' approved projects (for browsing)
-exports.getOtherApprovedProjects = async (req, res) => {
+const getOtherApprovedProjects = async (req, res) => {
   try {
     const currentUserId = req.user.id;
 
@@ -202,10 +202,8 @@ exports.getOtherApprovedProjects = async (req, res) => {
   }
 };
 
-const Message = require('../models/Message');
-
-// GET all messages for a project
-exports.getMessages = async (req, res) => {
+// 📨 GET all messages for a project
+const getMessages = async (req, res) => {
   try {
     const messages = await Message.find({ projectId: req.params.projectId }).sort({ timestamp: 1 });
     res.json(messages);
@@ -214,8 +212,8 @@ exports.getMessages = async (req, res) => {
   }
 };
 
-// POST a new message
-exports.postMessage = async (req, res) => {
+// 📨 POST a new message
+const postMessage = async (req, res) => {
   try {
     const { text } = req.body;
     const newMessage = new Message({
@@ -230,14 +228,32 @@ exports.postMessage = async (req, res) => {
     res.status(500).json({ error: 'Failed to send message' });
   }
 };
+
+// 🗑️ Delete a project
 const deleteProject = async (req, res) => {
   const project = await Project.findById(req.params.id);
   if (!project) return res.status(404).json({ message: 'Project not found' });
 
-  if (project.studentId.toString() !== req.user.id) {
+  if (project.student.toString() !== req.user.id) {
     return res.status(403).json({ message: 'Unauthorized to delete this project' });
   }
 
   await project.remove();
   res.json({ message: 'Project deleted successfully' });
+};
+
+// ✅ Export all functions
+module.exports = {
+  createProject,
+  getAllProjects,
+  approveProject,
+  getPendingApplications,
+  handleApplicationDecision,
+  sendMessageToProject,
+  getProjectMessages,
+  getStudentProjects,
+  getOtherApprovedProjects,
+  getMessages,
+  postMessage,
+  deleteProject
 };

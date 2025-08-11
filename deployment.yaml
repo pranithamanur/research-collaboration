@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: research-collab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: research-collab
+  template:
+    metadata:
+      labels:
+        app: research-collab
+    spec:
+      containers:
+        - name: research-collab
+          image: us-central1-docker.pkg.dev/first-discovery-466605-j3/research-collab-repo/research-collab:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MONGO_URI
+              value: "<your-mongo-connection-uri>"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: research-collab-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: research-collab
+  ports:
+    - port: 80
+      targetPort: 3000
